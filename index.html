@@ -26,4 +26,42 @@ input{width:90%;max-width:500px;padding:14px;border-radius:25px;border:0;margin:
 </head>
 <body>
 <header>
-<div class="logo">FASHION 
+<div class="logo">FASHION HUB</div>
+<button>Cart (<span id="cart">0</span>)</button>
+</header>
+<section class="hero">
+<h1>Discover fashion.<br><span>Shop the world.</span></h1>
+<p>Men & women clothes, bags, shoes, caps, socks, slides, deodorant and more. Delivered to your door.</p>
+<button onclick="document.getElementById('shop').scrollIntoView()">Explore Collection</button>
+</section>
+<input id="search" placeholder="Search clothing, shoes, bags...">
+<div class="filters" id="filters"></div>
+<div class="grid" id="shop"></div>
+<script>
+const products=[
+{name:"Men T-Shirt",cat:"Men",price:8500,emoji:"👕"},
+{name:"Women Dress",cat:"Women",price:15000,emoji:"👗"},
+{name:"Ladies Hand Bag",cat:"Bags",price:18000,emoji:"👜"},
+{name:"Men Sneakers",cat:"Shoes",price:25000,emoji:"👟"},
+{name:"Face Cap",cat:"Caps",price:5000,emoji:"🧢"},
+{name:"Socks Pack",cat:"Socks",price:3500,emoji:"🧦"},
+{name:"Slides",cat:"Slides",price:9000,emoji:"🩴"},
+{name:"Deodorant Spray",cat:"Deodorant",price:4500,emoji:"🧴"},
+{name:"Women Heels",cat:"Shoes",price:20000,emoji:"👠"},
+{name:"Men Jeans",cat:"Men",price:14000,emoji:"👖"}
+];
+let cat="All",cart=0;
+const cats=["All","Men","Women","Bags","Shoes","Caps","Socks","Slides","Deodorant"];
+document.getElementById("filters").innerHTML=cats.map(c=>`<button onclick="setCat('${c}',this)">${c}</button>`).join("");
+function setCat(c,btn){cat=c;document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");show()}
+function show(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=products.filter(p=>(cat=="All"||p.cat==cat)&&p.name.toLowerCase().includes(q));
+document.getElementById("shop").innerHTML=list.map(p=>`<div class="card"><div class="emoji">${p.emoji}</div><h3>${p.name}</h3><p>${p.cat}</p><div class="price">₦${p.price.toLocaleString()}</div><button onclick="add()">Add to Cart</button></div>`).join("");
+}
+function add(){cart++;document.getElementById("cart").textContent=cart;alert("Added to cart!")}
+document.getElementById("search").oninput=show;
+show();
+</script>
+</body>
+</html>
